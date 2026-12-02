@@ -1,4 +1,4 @@
-FROM python:3
+FROM python:3.15
 
 # Install ffmpeg to get ffplay using system package manager
 RUN apt-get -y update && apt-get -y install ffmpeg

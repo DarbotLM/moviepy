@@ -12,6 +12,7 @@
 .vscode
 
 # Python dev tooling
+.venv315/
 .mr.developer.cfg
 .python-version
 

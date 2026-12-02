@@ -1,5 +1,11 @@
 # MoviePy
 
+This DarbotLM fork is based on MoviePy 2.2.1 and is versioned
+`2.2.1+darbot.1`. It requires Python 3.15+, Pillow 13.x, and NumPy 2.5.5+
+(below 3). The upstream MoviePy 2.2.1 distribution still requires Pillow below 12.
+The bundled FFmpeg backend is kept on `imageio-ffmpeg` 0.6.x: newer FFmpeg 9
+bundles expose upstream 2.2.1 rotation and transparent WebM regressions.
+
 
 [![MoviePy page on the Python Package Index](https://badge.fury.io/py/moviepy.svg)](https://pypi.org/project/moviepy/) [![Discuss MoviePy on Gitter](https://img.shields.io/gitter/room/movie-py/gitter?color=46BC99&logo=gitter)](Gitter_) [![Build status on gh-actions](https://img.shields.io/github/actions/workflow/status/Zulko/moviepy/test_suite.yml?logo=github)](https://github.com/Zulko/moviepy/actions/workflows/test_suite.yml) [![Code coverage from coveralls.io](https://img.shields.io/coveralls/github/Zulko/moviepy/master?logo=coveralls)](https://coveralls.io/github/Zulko/moviepy?branch=master)
 
@@ -8,7 +14,7 @@
 
 MoviePy (online documentation [here](https://zulko.github.io/moviepy/)) is a Python library for video editing: cuts, concatenations, title insertions, video compositing (a.k.a. non-linear editing), video processing, and creation of custom effects.
 
-MoviePy can read and write all the most common audio and video formats, including GIF, and runs on Windows/Mac/Linux, with Python 3.9+.
+MoviePy can read and write all the most common audio and video formats, including GIF, and runs on Windows/Mac/Linux, with Python 3.15+.
 
 # Example
 
@@ -52,7 +58,9 @@ This makes MoviePy very flexible and approachable, albeit slower than using ffmp
 
 # Installation
 
-Intall moviepy with `pip install moviepy`. For additional installation options, such as a custom FFMPEG or for previewing, see [this section](https://zulko.github.io/moviepy/getting_started/install.html). For development, clone that repo locally and install with `pip install -e .`
+Install this fork with `python -m pip install "moviepy @ git+https://github.com/DarbotLM/moviepy.git@python315-pillow13"`.
+For reproducible deployments, replace the branch name with a tested commit SHA.
+For additional installation options, such as a custom FFMPEG or for previewing, see [this section](https://zulko.github.io/moviepy/getting_started/install.html). For development, clone this repo locally and install with `python -m pip install -e .`.
 
 # Documentation
 

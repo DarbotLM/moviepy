@@ -138,8 +138,8 @@ def test_label_autosizing(util):
 def test_no_font(util):
     # Try make a clip with default font
     clip = TextClip(text="Hello world !", font_size=20, color="white")
-    clip.show(1)
     assert clip.size[0] > 10
+    assert clip.get_frame(0).shape[:2] == (clip.h, clip.w)
 
 
 if __name__ == "__main__":

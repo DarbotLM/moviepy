@@ -223,7 +223,7 @@ class FFMPEG_VideoReader:
                 result = np.frombuffer(s, dtype="uint8")
             else:
                 result = np.fromstring(s, dtype="uint8")
-            result.shape = (h, w, len(s) // (w * h))  # reshape((h, w, len(s)//(w*h)))
+            result = result.reshape((h, w, len(s) // (w * h)))
             self.last_read = result
 
         # We have to do this down here because `self.pos` is used in the warning above
@@ -678,7 +678,7 @@ class FFmpegInfosParser:
         stream_data = {}
         try:
             stream_data["fps"] = int(re.search(r" (\d+) Hz", line).group(1))
-        except (AttributeError, ValueError):
+        except AttributeError, ValueError:
             # AttributeError: 'NoneType' object has no attribute 'group'
             # ValueError: invalid literal for int() with base 10: '<string>'
             stream_data["fps"] = "unknown"
@@ -721,12 +721,12 @@ class FFmpegInfosParser:
         if self.fps_source == "fps":
             try:
                 fps = self.parse_fps(line)
-            except (AttributeError, ValueError):
+            except AttributeError, ValueError:
                 fps = self.parse_tbr(line)
         elif self.fps_source == "tbr":
             try:
                 fps = self.parse_tbr(line)
-            except (AttributeError, ValueError):
+            except AttributeError, ValueError:
                 fps = self.parse_fps(line)
         else:
             raise ValueError(
@@ -748,7 +748,7 @@ class FFmpegInfosParser:
             line.lstrip(),
         )
         if main_info_match is not None:
-            (codec_name, profile) = main_info_match.groups()
+            codec_name, profile = main_info_match.groups()
             stream_data["codec_name"] = codec_name
             stream_data["profile"] = profile
 
@@ -884,7 +884,7 @@ def ffmpeg_parse_infos(
     )
 
     proc = sp.Popen(cmd, **popen_params)
-    (output, error) = proc.communicate()
+    output, error = proc.communicate()
     infos = error.decode("utf8", errors="ignore")
 
     proc.terminate()
